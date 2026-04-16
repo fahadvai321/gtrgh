@@ -1,0 +1,36 @@
+
+<html>
+<head>
+
+</head>
+<body>
+<h1> hello world </h1>
+<label> name </label> <input type="text" id="username">
+<button id="btn"> submit </button>
+
+<script>
+
+  document.getElementById("btn").addEventListener("click", function(){
+  alert("Button Clicked!");
+});
+function sendData() {
+  var name = document.getElementById("username").value;
+
+  fetch("https://script.google.com/macros/s/AKfycbxVDEt6orjrtVhTeIx_pS7DJ5rHKmtR40VWBoQ15i1yfYfnDgsxBRISaoe_O5Fhgs2jIQ/exec", {
+    method: "POST",
+    body: JSON.stringify({ name: name }),
+  })
+  .then(res => res.text())
+  .then(data => alert("Data Saved!"));
+}
+</script>
+
+
+
+
+
+
+
+
+</body>
+</html>
